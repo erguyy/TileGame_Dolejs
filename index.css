@@ -45,8 +45,8 @@ h1 {
 
 #grid {
   display: grid;
-  grid-template-columns: repeat(20, 50px);
-  grid-template-rows: repeat(20, 50px);
+  grid-template-columns: repeat(20, 30px);
+  grid-template-rows: repeat(20, 30px);
   border: 1px solid #ccc;
   cursor: pointer;
   user-select: none;
