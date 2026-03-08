@@ -21,3 +21,32 @@ function buildGrid() {
   }
 }
 
+function syncTile(row, col) {
+  const tile = gridEl.querySelector(`.tile[data-row="${row}"][data-col="${col}"]`);
+  if (tile) tile.dataset.type = mapData[row][col];
+}
+
+function nextType(current) {
+  const idx = TILE_TYPES.indexOf(current);
+  return TILE_TYPES[(idx + 1) % TILE_TYPES.length];
+}
+
+function handleTileClick(tile) {
+  const row = parseInt(tile.dataset.row);
+  const col = parseInt(tile.dataset.col);
+
+  mapData[row][col] = nextType(mapData[row][col]);
+
+  syncTile(row, col);
+
+}
+
+gridEl.addEventListener('click', (e) => {
+  const tile = e.target.closest('.tile');
+  if (tile) handleTileClick(tile);
+});
+
+gridEl.addEventListener('contextmenu', (e) => e.preventDefault());
+
+buildGrid();
+console.log('mapData inicializován:', mapData);
