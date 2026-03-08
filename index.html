@@ -7,16 +7,46 @@
   <link rel="stylesheet" href="index.css" />
 </head>
 <body>
-  <h1>CAR TRACK BUILDER</h1>
 
-  <div id="legend">
-    <div class="legend-item"><div class="legend-color" style="background:#4caf50"></div> Tráva</div>
-    <div class="legend-item"><div class="legend-color" style="background:#607d8b"></div> Silnice</div>
-    <div class="legend-item"><div class="legend-color" style="background:#2196f3"></div> Voda</div>
+  
+  <div id="screen-menu">
+    <h1>CAR TRACK BUILDER</h1>
+    <div id="menu-buttons">
+      <button id="btn-new">Nová mapa</button>
+      <button id="btn-load">Načíst mapu</button>
+    </div>
+
+    
+    <div id="load-list" class="hidden">
+      <h2>Uložené mapy</h2>
+      <ul id="saved-maps"></ul>
+      <button id="btn-load-cancel">Zrušit</button>
+    </div>
   </div>
 
-  <div id="grid"></div>
+  
+  <div id="screen-editor" class="hidden">
+    <div id="editor-header">
+      <button id="btn-back">← Menu</button>
+      <span id="map-name-display">Nová mapa</span>
+      <div id="editor-actions">
+        <button id="btn-save">Uložit</button>
+        <button id="btn-export">Export</button>
+        <label id="btn-import-label">
+          Import
+          <input type="file" id="btn-import" accept=".json" />
+        </label>
+      </div>
+    </div>
 
+    <div id="legend">
+      <div class="legend-item"><div class="legend-color" style="background:#c8ddb0"></div> Tráva</div>
+      <div class="legend-item"><div class="legend-color" style="background:#b0b0b0"></div> Silnice</div>
+      <div class="legend-item"><div class="legend-color" style="background:#a8c8e0"></div> Voda</div>
+    </div>
+
+    <div id="grid"></div>
+  </div>
 
   <script src="script.js"></script>
 </body>
